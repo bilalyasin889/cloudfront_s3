@@ -96,7 +96,7 @@ resource "aws_cloudfront_distribution" "this" {
   price_class         = var.price_class
 
   origin {
-    domain_name              = aws_s3_bucket.origin_bucket.bucket_domain_name
+    domain_name              = aws_s3_bucket.origin_bucket.bucket_regional_domain_name
     origin_id                = "S3-${aws_s3_bucket.origin_bucket.id}"
     origin_access_control_id = aws_cloudfront_origin_access_control.s3_oac.id
   }
